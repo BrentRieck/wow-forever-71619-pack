@@ -91,6 +91,29 @@ runs the checks. It is safe to run again.
    run `repack/extract-data.ps1 -Client "<your 71619 client>"`.
 8. Start the server with `repack/Start-WoWForever.ps1`.
 
+## Other server stacks (not WoW Forever Bots)
+
+Only `apply-71619.ps1` is tied to the Bots repack layout. The SQL and the game data work on
+any TrinityCore `forever` server:
+
+1. Stop the server.
+2. Apply `files/2026_12_23_95_auth_classic_71619.sql` to the `auth` database and
+   `files/2026_12_23_60_hotfixes_forever_live_pushes_71619.sql` to the `hotfixes` database
+   (change the schema names if yours differ).
+3. Add `71619` to `Realm.AlsoAcceptBuilds` in the bnetserver and worldserver configs, and
+   set `Network.SkipBuildAuthKeyCheck = 1` in the worldserver config (no auth key has been
+   published for 71619).
+4. Unzip `data-71619.zip` (from the v1.0.0 release). Its entries start at `data/`; move
+   `dbc`, `maps`, `vmaps`, `mmaps`, `gt` and `Cameras` into your server's data directory
+   (the folder that already holds `dbc/`, `maps/`, ...), replacing the old data. Keep a
+   backup. `dbc/.client-build` must read `71619`.
+5. Start the server. Check for `World initialized` in the log, a `build_info` row for
+   71619, and a 1.60.1.71619 client login.
+
+Core requirement: the `forever` branch from WoW Forever Bots 0.1.44 (21 Dec 2026) or the
+equivalent upstream commit. 71619 needs no C++ change beyond that (PR #664 is SQL-only);
+an older core may not read the 71619 DB2 tables.
+
 ## Verify
 
 - `server/data/dbc/.client-build` first line is `71619`.
