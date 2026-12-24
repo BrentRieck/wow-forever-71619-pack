@@ -6,6 +6,14 @@ build **1.60.1.71619** (22 December 2026).
 Based on Karrz1/ForeverCore PR #664 ("Client build 71619: accept it and import live
 hotfix pushes 115214-115258"). That PR is SQL-only: no core rebuild is needed.
 
+## Download
+
+- This repository: the apply script, the SQL files and this README.
+- `data-71619.zip` (1.2 GB): the game data (dbc, maps, vmaps, mmaps) extracted from the
+  official 1.60.1.71619 client, attached to the
+  [v1.0.0 release](https://github.com/BrentRieck/wow-forever-71619-pack/releases/tag/v1.0.0).
+  You can also skip it and let the script extract the data from your own client.
+
 ## Contents
 
 | File | What it is |
